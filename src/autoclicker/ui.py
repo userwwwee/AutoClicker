@@ -23,7 +23,7 @@ class Events(QObject):
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("桌面连点器")
+        self.setWindowTitle("连点器")
         self.resize(900, 760)
         self.setMinimumSize(520, 460)
         self.last_count = 0
@@ -217,7 +217,7 @@ class MainWindow(QMainWindow):
         self.profile_box.setEnabled(not running)
         self.config_box.setEnabled(not running)
         self.hot_box.setEnabled(not running)
-        color = "#70b69b" if running else "#b5a1c4"
+        color = "#55c68e" if running else "#777d89"
         self.state_dot.setStyleSheet(f"background: {color}; border-radius: 5px;")
 
     def update_count(self, count):

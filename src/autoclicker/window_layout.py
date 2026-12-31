@@ -151,7 +151,7 @@ def build_window(w):
     w.key_status.setWordWrap(True)
     hot.addWidget(w.key_status)
     side_layout.addWidget(w.hot_box)
-    body.row.addWidget(side, 2)
+    body.row.insertWidget(0, side, 2)
     layout.addWidget(body, 1)
 
     footer = QFrame()

@@ -13,10 +13,12 @@ def enable_dpi_awareness() -> None:
 def main() -> int:
     enable_dpi_awareness()
     from PySide6.QtWidgets import QApplication, QMessageBox
+    from .theme import app_icon
     from .ui import MainWindow
 
     app = QApplication(sys.argv)
-    app.setApplicationName("AutoClicker")
+    app.setApplicationName("连点器")
+    app.setWindowIcon(app_icon())
     if sys.platform != "win32":
         QMessageBox.warning(None, "平台提示", "桌面输入功能需要 Windows 10 或 11。")
         return 1

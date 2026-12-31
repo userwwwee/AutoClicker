@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Python = "py"
 )
 
@@ -26,7 +26,7 @@ $venvPython = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
 Invoke-BuildCommand $venvPython @("-m", "pip", "install", "-e", ".[dev]")
 Invoke-BuildCommand $venvPython @("-m", "pytest")
 $arguments = @("-m", "PyInstaller", "--noconfirm", "--clean", "--onedir",
-    "--windowed", "--name", "AutoClicker")
+    "--windowed", "--name", "连点器")
 if (Test-Path -LiteralPath "assets\icon.ico") {
     $arguments += @("--icon", "assets\icon.ico")
 } else {
@@ -34,4 +34,4 @@ if (Test-Path -LiteralPath "assets\icon.ico") {
 }
 $arguments += "run_app.py"
 Invoke-BuildCommand $venvPython $arguments
-Write-Host "构建完成。请分发 dist\AutoClicker 整个目录。"
+Write-Host "构建完成。请分发 dist\连点器 整个目录。"

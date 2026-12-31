@@ -1,8 +1,8 @@
-# AutoClicker 桌面连点器
+# 连点器
 
 面向 Windows 10/11 的简体中文桌面连点工具。支持多方案、全局快捷键和 JSON 配置文件。仅在用户点击开始或按下开始快捷键后运行，请在允许自动点击的应用中使用。
 
-界面采用奶油紫与浅桃色配色，包含原创小猫插画和固定在底部的运行控制区。
+界面采用接近 Codex 的深色配色，使用兔子应用图标，并将运行控制区固定在底部。
 
 ![桌面连点器界面预览](docs/ui-preview.png)
 
@@ -54,13 +54,13 @@ py -3.12 -m venv .venv
 .\build_windows.ps1
 ```
 
-脚本创建或复用 `.venv`，安装依赖、运行测试并使用 PyInstaller 生成 `dist\AutoClicker\AutoClicker.exe`。分发时请保留整个 `dist\AutoClicker` 目录。若希望指定解释器，可执行
+脚本创建或复用 `.venv`，安装依赖、运行测试并使用 PyInstaller 生成 `dist\连点器\连点器.exe`。分发时请保留整个 `dist\连点器` 目录。若希望指定解释器，可执行
 
 ```powershell
 .\build_windows.ps1 -Python "C:\Path\To\python.exe"
 ```
 
-若已有虚拟环境，脚本会继续使用它。可选图标放在 `assets\icon.ico`，缺失时使用默认图标。若 PowerShell 执行策略阻止脚本，请按所在组织的规则允许本地脚本运行。
+若已有虚拟环境，脚本会继续使用它。应用图标位于 `assets\icon.ico`，缺失时使用默认图标。若 PowerShell 执行策略阻止脚本，请按所在组织的规则允许本地脚本运行。
 
 ## GitHub
 
@@ -92,7 +92,7 @@ git push -u origin main
 - `src/autoclicker/worker.py` 负责可停止的后台任务。
 - `src/autoclicker/input_service.py` 封装鼠标和快捷键监听。
 - `src/autoclicker/ui.py` 提供 Qt 界面。
-- `src/autoclicker/window_layout.py` 和 `theme.py` 管理响应式布局、配色与插画。
+- `src/autoclicker/window_layout.py` 和 `theme.py` 管理响应式布局与配色。
 - `tests/` 包含不发送真实输入的单元测试。
 
 修改 `assets/ui/` 中的 SVG 图标后，可运行以下命令更新嵌入资源。
@@ -100,6 +100,8 @@ git push -u origin main
 ```powershell
 .\.venv\Scripts\pyside6-rcc.exe assets\ui\icons.qrc -o src\autoclicker\resources_rc.py
 ```
+
+更换应用图标时，可先运行 `.\.venv\Scripts\python.exe tools/create_icon.py 图片路径` 生成 PNG 和多尺寸 ICO，再更新嵌入资源并重新打包。
 
 ## Windows 实机验收
 
